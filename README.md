@@ -8,16 +8,41 @@ Java приложение для анализа данных о школах.
 
 Задание
 
-1\. Построить график по среднему количеству студентов в 10 различных округах
+1. Построить график по среднему количеству студентов в 10 различных округах
 
-2\. Вывести среднее количество расходов в Fresno, Contra Costa, El Dorado и Glenn (расход > 10)
+2. Вывести среднее количество расходов в Fresno, Contra Costa, El Dorado и Glenn (расход > 10)
 
-3\. Вывести школы с лучшими показателями по математике:
+3. Вывести школы с лучшими показателями по математике:
 
 &nbsp;  - 5000-7500 студентов
 
 &nbsp;  - 10000-11000 студентов
 
+
+Реализованные усложнения
+1. Десктопное приложение с GUI
+Загрузка данных из CSV - парсинг файла с 420 школами
+
+Загрузка данных из базы данных - SQLite с 3-й нормальной формой
+
+Отображение результатов - 3 графика JavaFX
+
+2. Модульное тестирование
+Покрытие кода unit-тестами - JUnit тесты для модели данных
+
+Все тесты проходят успешно
+
+3. Обогащение данных
+Использование открытых API - интеграция с US Census Bureau API
+
+Веб-скраппинг - получение рейтингов школ из интернета (Jsoup)
+
+4. CI/CD и инструменты качества кода
+Настройка непрерывной интеграции - GitHub Actions
+
+Автоматическое тестирование - запуск тестов при каждом коммите
+
+Статический анализ кода - Checkstyle и PMD
 
 
 Результаты
@@ -47,20 +72,33 @@ SQL Запрос 2: Лучшие школы по математике
 10000-11000 студентов: San Mateo-Foster City Elementary (Math: 664.0)
 
 
+API и веб-скраппинг демонстрация:
+
+API Integration: California population: 39,538,223
+Web Scraping: Encinitas Union Elementary rating: 9/10 (245 reviews)
+
+
 
 Как запустить
 
 
 
-1\. Клонировать проект
+# 1. Клонировать проект
+git clone https://github.com/Alexander0-7/school-project-java.git
+cd school-project-java
 
-2\. Установить Java 17+ и Maven
+# 2. Собрать и запустить проект
+mvn clean javafx:run
 
-3\. Выполнить:
+# 3. Альтернативный запуск
+mvn clean compile exec:java
 
-mvn clean compile
+# 4. Запустить тесты
+mvn test
 
-mvn exec:java
+# 5. Проверить статический анализ
+mvn checkstyle:check
+mvn pmd:check
 
 
 
@@ -78,39 +116,54 @@ mvn exec:java
 
 \- pom.xml - зависимости Maven
 
-
+school-project-java/
+.github/workflows/ci.yml          # CI/CD конфигурация
+src/main/java/com/schoolproject/
+    api/                          # Работа с API и веб-скраппинг
+        ApiClient.java           # Интеграция с внешними API
+        WebScraper.java          # Веб-скраппинг данных школ
+        StateInfoService.java    # Обогащение данных
+    visualization/               # Графики JavaFX
+        ChartController.java     # 3 графика для визуализации
+    csv/
+        CSVParser.java          # Парсинг CSV файлов
+    database/
+        DatabaseManager.java    # Работа с SQLite БД
+    model/
+        School.java             # Модель данных школы
+        Main.java                   # Главный класс приложения
+    src/test/java/                   # Модульные тесты
+        com/schoolproject/model/
+            SchoolTest.java         # JUnit тесты
+    src/main/resources/data/
+        Школы.csv                   # Исходные данные (420 школ)
+checkstyle.xml                  # Конфигурация статического анализа
+pom.xml                         # Зависимости Maven
+README.md                       # Документация
 
 Технологии
+Java 17 - основной язык разработки
 
-\- Java 17
+JavaFX - графический интерфейс и визуализация
 
-\- SQLite
+SQLite - встроенная база данных
 
-\- JUnit 5
+Maven - управление зависимостями и сборка
 
-\- OpenCSV
+JUnit 5 - модульное тестирование
 
-\- Maven
+Checkstyle & PMD - статический анализ кода
 
-\- GitHub Actions (CI/CD)
+Jsoup - веб-скраппинг
 
+OkHttp & Gson - работа с HTTP API
 
-
-Усложнения проекта
-
-1\.  Десктопное приложение (консольное)
-
-2\.  Модульные тесты (JUnit 5)
-
-3\.  Обогащение данных (модель для API)
-
-4\.  CI/CD с GitHub Actions
-
+GitHub Actions - непрерывная интеграция
 
 
 Автор
 
-\[Бардин Александр]
+[Бардин Александр]
 
 
 
