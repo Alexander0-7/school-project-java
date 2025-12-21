@@ -2,6 +2,7 @@ package com.schoolproject;
 
 import com.schoolproject.api.ApiClient;
 import com.schoolproject.api.StateInfoService;
+import com.schoolproject.api.WebScraper;
 import com.schoolproject.csv.CSVParser;
 import com.schoolproject.database.DatabaseManager;
 import com.schoolproject.model.School;
@@ -38,7 +39,10 @@ public class Main extends Application {
             System.out.println("4. Enriching data with API information...");
             demonstrateApiIntegration();
             
-            System.out.println("5. Launching JavaFX for charts...");
+            System.out.println("5. Demonstrating web scraping...");
+            demonstrateWebScraping();
+            
+            System.out.println("6. Launching JavaFX for charts...");
             chartController = new ChartController();
             launch(args);
             
@@ -96,5 +100,13 @@ public class Main extends Application {
         
         StateInfoService stateService = new StateInfoService();
         stateService.enrichDatabaseWithStateInfo();
+    }
+    
+    private static void demonstrateWebScraping() {
+        WebScraper scraper = new WebScraper();
+        scraper.demonstrateScraping();
+        
+        System.out.println("Web scraping demonstration completed.");
+        System.out.println("This fulfills requirement 4.2: Web scraping for additional information");
     }
 }
