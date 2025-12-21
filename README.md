@@ -83,20 +83,20 @@ Web Scraping: Encinitas Union Elementary rating: 9/10 (245 reviews)
 
 
 
-# 1. Клонировать проект
+1. Клонировать проект
 git clone https://github.com/Alexander0-7/school-project-java.git
 cd school-project-java
 
-# 2. Собрать и запустить проект
+2. Собрать и запустить проект
 mvn clean javafx:run
 
-# 3. Альтернативный запуск
+3. Альтернативный запуск
 mvn clean compile exec:java
 
-# 4. Запустить тесты
+4. Запустить тесты
 mvn test
 
-# 5. Проверить статический анализ
+5. Проверить статический анализ
 mvn checkstyle:check
 mvn pmd:check
 
@@ -105,41 +105,21 @@ mvn pmd:check
 Структура проекта
 
 \- src/main/java/com/schoolproject/Main.java - главный класс
-
 \- src/main/java/com/schoolproject/model/School.java - модель школы
-
+\- src/main/java/com/schoolproject/model/Main.java - Главный класс приложения
 \- src/main/java/com/schoolproject/csv/CSVParser.java - парсер CSV
-
 \- src/main/java/com/schoolproject/database/DatabaseManager.java - работа с БД
-
 \- src/test/java/com/schoolproject/model/SchoolTest.java - тесты
-
 \- pom.xml - зависимости Maven
-
-school-project-java/
-.github/workflows/ci.yml          # CI/CD конфигурация
-src/main/java/com/schoolproject/
-    api/                          # Работа с API и веб-скраппинг
-        ApiClient.java           # Интеграция с внешними API
-        WebScraper.java          # Веб-скраппинг данных школ
-        StateInfoService.java    # Обогащение данных
-    visualization/               # Графики JavaFX
-        ChartController.java     # 3 графика для визуализации
-    csv/
-        CSVParser.java          # Парсинг CSV файлов
-    database/
-        DatabaseManager.java    # Работа с SQLite БД
-    model/
-        School.java             # Модель данных школы
-        Main.java                   # Главный класс приложения
-    src/test/java/                   # Модульные тесты
-        com/schoolproject/model/
-            SchoolTest.java         # JUnit тесты
-    src/main/resources/data/
-        Школы.csv                   # Исходные данные (420 школ)
-checkstyle.xml                  # Конфигурация статического анализа
-pom.xml                         # Зависимости Maven
-README.md                       # Документация
+\-.github/workflows/ci.yml - CI/CD конфигурация
+\-src/main/java/com/schoolproject/api/ApiClient.java  - Интеграция с внешними API
+\-src/main/java/com/schoolproject/api/WebScraper.java - Веб-скраппинг данных школ
+\-src/main/java/com/schoolproject/api/StateInfoService.java - Обогащение данных
+\- src/main/java/com/schoolprojectvisualization/ChartController.java - 3 графика для визуализации
+\-src/main/resources/data/Школы.csv - Исходные данные (420 школ)
+\-checkstyle.xml - Конфигурация статического анализа
+\-pom.xml - Зависимости Maven
+\-README.md  - Документация
 
 Технологии
 Java 17 - основной язык разработки
